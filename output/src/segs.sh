@@ -1,0 +1,21 @@
+set -e
+U=/root/.claude/uploads/947b96b0-3741-5b0a-b923-42d6bb54666a
+C1=$U/9ae84025-IMG_4342.mov; C2=$U/8f67f528-IMG_4346.mov; C4=$U/5335f05e-IMG_4356.mov
+cd /tmp/claude-0/s/255900576346/scratchpad/w/seg
+G="eq=contrast=1.05:saturation=1.07:gamma=0.98,colorbalance=rm=0.02:gm=0.0:bm=-0.02:rh=0.02:bh=-0.02,unsharp=5:5:0.4"
+OUT="-an -r 30 -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p"
+# name src start dur x0 x1 y w h  (pan x0->x1)
+crop(){ ffmpeg -v error -y -ss $3 -t $4 -i $2 -vf "crop=$8:$9:'$5+($6-$5)*t/$4':$7,scale=1080:1920:flags=lanczos,$G,fps=30" $OUT $1.mp4; }
+blur(){ ffmpeg -v error -y -ss $3 -t $4 -i $2 -vf "scale=1080:1920,boxblur=28:2,eq=brightness=-0.04:saturation=0.9,$G,fps=30" $OUT $1.mp4; }
+full(){ ffmpeg -v error -y -ss $3 -t $4 -i $2 -vf "scale=1080:1920:flags=lanczos,$G,fps=30" $OUT $1.mp4; }
+full A1 $C1 0.20 3.80
+full A2 $C2 0.50 5.55
+crop B1 $C1 0.30 1.30 0 120 0 900 1600
+crop B2 $C2 0.20 2.15 300 360 0 750 1333
+crop B3 $C4 5.80 3.05 0 60 0 700 1244
+blur B4 $C2 2.40 2.90
+crop B5 $C4 0.00 2.65 1260 1200 0 844 1500
+crop B6 $C1 2.00 2.00 0 90 0 844 1500
+blur B7 $C4 3.00 2.10
+full A4 $C4 0.15 9.15
+for f in *.mp4; do echo $f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
