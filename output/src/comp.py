@@ -12,10 +12,10 @@ GOLD = (255, 201, 74); RED = (235, 59, 59); WHITE = (255, 255, 255); GREEN = (37
 
 # ---------------- timeline of base footage ----------------
 # (file, start_t, end_t, kind)
-timeline = [('A1', 0.00, 3.80, 'a'), ('A2', 3.80, 9.35, 'a')]
+timeline = [('A1', 0.00, 3.80, 'a'), ('A2', 3.80, 5.40, 'a'), ('CU1', 5.40, 6.75, 'b'), ('A2', 6.75, 9.35, 'a', 2.95)]
 L0 = 9.35
-for name, a, b in [('B1', 0, 1.95), ('B2', 1.95, 3.45), ('B3', 3.45, 6.50), ('B4', 6.50, 9.40),
-                   ('B5', 9.40, 12.05), ('B6', 12.05, 14.05), ('B7', 14.05, 16.15)]:
+for name, a, b in [('B1', 0, 1.95), ('CU3', 1.95, 3.45), ('B3', 3.45, 6.50), ('B4', 6.50, 9.40),
+                   ('CU2', 9.40, 12.05), ('B6', 12.05, 14.05), ('B7', 14.05, 16.15)]:
     timeline.append((name, L0 + a, L0 + b, 'b'))
 timeline.append(('A4', 25.50, 34.65, 'a'))
 END_T = 34.65
@@ -397,10 +397,11 @@ def main(only=None):
             base = Image.blend(Image.fromarray(read_cached(cache, 'A4')[-1]), endbg, k) if k < 1 else endbg
             frame = base.convert('RGBA')
         else:
-            for si, (name, a, b, kind) in enumerate(timeline):
+            for si, ent in enumerate(timeline):
+                name, a, b, kind = ent[:4]; off = ent[4] if len(ent) > 4 else 0.0
                 if a <= t < b: break
             fr = read_cached(cache, name)
-            idx = min(int(round((t - a) * FPS)), len(fr) - 1)
+            idx = min(int(round((t - a + off) * FPS)), len(fr) - 1)
             img = Image.fromarray(fr[idx])
             # short dissolve between consecutive B-roll shots
             if si > 0 and t - a < 0.2 and timeline[si - 1][3] == 'b' and kind == 'b':

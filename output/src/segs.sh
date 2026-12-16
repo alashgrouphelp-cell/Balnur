@@ -24,3 +24,8 @@ for f in *.mp4; do echo $f $(ffprobe -v error -show_entries format=duration -of 
 # B1 = IMG_8912 (1.95s push-in), B2 = 4346 panel crop 1.5s, B3 = IMG_8916 stretched to 3.05s,
 # B4 = IMG_8917 blurred+darkened (savings card bg), B7 = IMG_8916 blurred+darkened (New Year card bg),
 # end card bg = last frame of IMG_8912 (seg/endsrc.png)
+
+# --- v3: enamel close-ups cut from 4K IMG_8916 / IMG_8917, crop tracks the camera tilt ---
+# CU1 (8917 1.8s+1.35s): black handle + grooved panel  -> cutaway on "эмалированные двери" (5.40-6.75)
+# CU3 (8916 1.3s+1.5s): grooved enamel panel macro      -> "эмалированное покрытие"
+# CU2 (8916 0.35s+2.45s, slowed to 2.65s): silver handle + mouldings -> "обновляйте интерьер без лишних затрат"
