@@ -19,3 +19,8 @@ crop B6 $C1 2.00 2.00 0 90 0 844 1500
 blur B7 $C4 3.00 2.10
 full A4 $C4 0.15 9.15
 for f in *.mp4; do echo $f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); done
+
+# --- v2: added showroom clips IMG_8912 / IMG_8916 / IMG_8917 as cutaways ---
+# B1 = IMG_8912 (1.95s push-in), B2 = 4346 panel crop 1.5s, B3 = IMG_8916 stretched to 3.05s,
+# B4 = IMG_8917 blurred+darkened (savings card bg), B7 = IMG_8916 blurred+darkened (New Year card bg),
+# end card bg = last frame of IMG_8912 (seg/endsrc.png)
