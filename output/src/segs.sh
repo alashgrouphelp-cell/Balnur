@@ -29,3 +29,7 @@ for f in *.mp4; do echo $f $(ffprobe -v error -show_entries format=duration -of 
 # CU1 (8917 1.8s+1.35s): black handle + grooved panel  -> cutaway on "эмалированные двери" (5.40-6.75)
 # CU3 (8916 1.3s+1.5s): grooved enamel panel macro      -> "эмалированное покрытие"
 # CU2 (8916 0.35s+2.45s, slowed to 2.65s): silver handle + mouldings -> "обновляйте интерьер без лишних затрат"
+
+# --- v4: IMG_0391 / IMG_1935 added as silent cutaways ---
+# R1 = IMG_0391 src 6.0-7.75 (corridor dolly) on "Ждём вас в нашем шоуруме" (25.50-27.25), A4 resumes with 1.75s offset
+# R2 = IMG_1935 src 2.0-4.0 (push-in to glass doors, 720p upscaled) replaces B6 on "Успейте воспользоваться"
