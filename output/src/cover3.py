@@ -1,4 +1,4 @@
-import sys, numpy as np
+import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 FD='/tmp/claude-0/s/255900576346/scratchpad/fonts/'
 def F(w,s): return ImageFont.truetype(FD+f'M{w}.ttf',s)
@@ -8,8 +8,8 @@ im=Image.open(src).convert('RGB')
 s=H/im.height; im=im.resize((round(im.width*s),H),Image.LANCZOS)
 x0=(im.width-W)//2; img=im.crop((x0,0,x0+W,H))
 a=np.asarray(img).astype(np.float32); y=np.arange(H)[:,None]
-g=np.clip((y-820)/(1700-820),0,1); g=(g*g*(3-2*g))*0.88
-g=g[...,None]; a=a*(1-g)+np.array([8,8,14])*g
+g=np.clip((y-820)/(1700-820),0,1); g=(g*g*(3-2*g))*float(os.environ.get('GS','0.88'))
+g=g[...,None]; a=a*(1-g)+np.array([int(v) for v in os.environ.get('GC','8,8,14').split(',')])*g
 img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)); d=ImageDraw.Draw(img)
 def ctext(s,font,cy,track=0):
     w=sum(font.getlength(c) for c in s)+track*(len(s)-1); x=W/2-w/2
